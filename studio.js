@@ -5,7 +5,6 @@
 const marks = [
   ["Splash",6,6,499,204],
   ["Look up",736,6,393,252],
-  ["Nickelodeon",1466,6,540,402],
   ["Strut",2196,6,389,259],
   ["Flower",2926,6,614,217],
   ["Airship",3656,6,409,221],
@@ -20,10 +19,10 @@ const marks = [
   ["Disc",736,834,255,260],
   ["Wide angle",1466,834,487,222],
   ["ABC",2196,834,368,382],
-  ["Broadside",2926,834,406,167],
   ["Low sweep",3656,834,535,172],
   ["Editorial"],
   ["Gentleman",6,1248,397,229],
+  ["Broadside",2926,834,406,167],
   ["Blackletter",736,1248,377,189],
   ["Track lines",1466,1248,453,169],
   ["Fisheye",2196,1248,552,202],
@@ -66,8 +65,8 @@ const sheet = new Image();
 sheet.src = './marks.webp';
 // Keep the inline Editorial mark visible on slow or interrupted connections.
 let ready = false;
-let current = Math.floor(marks.length / 2);
-let pending = current;
+let current = marks.findIndex(([name]) => name === "Editorial");
+let pending = Math.floor(marks.length / 2);
 function activate() {
 ready = true;
 seek(pending);
